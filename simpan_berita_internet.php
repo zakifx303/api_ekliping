@@ -8,6 +8,7 @@ header("Access-Control-Allow-Methods: POST");
 include 'koneksi.php';
 include 'preprocessing.php';
 include 'prediksi_bayes.php';
+include 'tentukan_kategori.php';
 
 // 2. Tangkap data yang dikirim dari Flutter (format JSON)
 $data = json_decode(file_get_contents("php://input"), true);
@@ -24,10 +25,10 @@ $sumber = mysqli_real_escape_string($koneksi, $data['sumber']); // Ini berisi UR
 $tanggal = mysqli_real_escape_string($koneksi, $data['tanggal']); 
 
 // 4. Tetapkan nilai default dan prediksi sentimen dari isi berita
-$kategori = "Lainnya";
 $gambar = "default.png";
 $username_pengunggah = "admin";
 $teks_gabungan = $judul . " " . $deskripsi;
+$kategori = tentukanKategori($teks_gabungan);
 $sentimen = tebakSentimen($teks_gabungan, $koneksi);
 
 // 5. Susun perintah SQL (Pastikan nama kolom sesuai dengan di phpMyAdmin Anda)

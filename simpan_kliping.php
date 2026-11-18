@@ -6,12 +6,17 @@ header("Access-Control-Allow-Origin: *");
 include 'koneksi.php';
 include 'preprocessing.php'; 
 include 'prediksi_bayes.php'; 
+include 'tentukan_kategori.php';
 
 $judul         = $_POST['judul'] ?? '';
 $sumber        = $_POST['sumber'] ?? '';
-$kategori      = $_POST['kategori'] ?? 'Lainnya';
+$kategori      = trim($_POST['kategori'] ?? '');
 $deskripsi     = $_POST['deskripsi'] ?? '';
 $sentimenInput = trim($_POST['sentimen'] ?? '') ?: 'Otomatis';
+
+if ($kategori === '' || strtolower($kategori) === 'otomatis') {
+    $kategori = tentukanKategori($judul . " " . $deskripsi);
+}
 
 // 1. INSIALISASI NAMA GAMBAR DEFAULT DI ATAS (PENCEGAH WARNING)
 $namaFileGambar = 'default.png';
@@ -66,7 +71,8 @@ if (mysqli_query($koneksi, $query)) {
     echo json_encode([
         'status' => 'sukses',
         'pesan' => 'Kliping berhasil ditambahkan',
-        'sentimen_terdeteksi' => $sentimen
+        'kategori terdeteksi' => $kategori,
+        'sentimen terdeteksi' => $sentimen
     ]);
 } else {
     echo json_encode([
