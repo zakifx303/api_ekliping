@@ -26,7 +26,7 @@ $tanggal = mysqli_real_escape_string($koneksi, $data['tanggal']);
 
 // 4. Tetapkan nilai default dan prediksi sentimen dari isi berita
 $gambar = "default.png";
-$username_pengunggah = "admin";
+$username_pengunggah = mysqli_real_escape_string($koneksi, trim($data['username'] ?? '') ?: 'admin');
 $teks_gabungan = $judul . " " . $deskripsi;
 $kategori = tentukanKategori($teks_gabungan);
 $sentimen = tebakSentimen($teks_gabungan, $koneksi);

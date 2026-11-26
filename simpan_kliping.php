@@ -13,6 +13,7 @@ $sumber        = $_POST['sumber'] ?? '';
 $kategori      = trim($_POST['kategori'] ?? '');
 $deskripsi     = $_POST['deskripsi'] ?? '';
 $sentimenInput = trim($_POST['sentimen'] ?? '') ?: 'Otomatis';
+$usernamePengunggah = trim($_POST['username'] ?? '') ?: 'admin';
 
 if ($kategori === '' || strtolower($kategori) === 'otomatis') {
     $kategori = tentukanKategori($judul . " " . $deskripsi);
@@ -47,9 +48,10 @@ $sumberAman    = mysqli_real_escape_string($koneksi, $sumber);
 $kategoriAman  = mysqli_real_escape_string($koneksi, $kategori);
 $deskripsiAman = mysqli_real_escape_string($koneksi, $deskripsi);
 $sentimenAman  = mysqli_real_escape_string($koneksi, $sentimen);
+$usernameAman  = mysqli_real_escape_string($koneksi, $usernamePengunggah);
 
 $query = "INSERT INTO kliping_berita (judul, sumber, kategori, sentimen, deskripsi, gambar, created_at, username_pengunggah) 
-          VALUES ('$judulAman', '$sumberAman', '$kategoriAman', '$sentimenAman', '$deskripsiAman', '$namaFileGambar', NOW(), 'admin')";
+          VALUES ('$judulAman', '$sumberAman', '$kategoriAman', '$sentimenAman', '$deskripsiAman', '$namaFileGambar', NOW(), '$usernameAman')";
 
 if (mysqli_query($koneksi, $query)) {
     // Jika user memilih manual, latih AI sekalian
