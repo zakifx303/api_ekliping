@@ -24,6 +24,46 @@ $daftarRssUrl = [
     
     // Sumber 2: Khusus situs resmi Kanwil Kemenag Babel + kata kunci
     "https://news.google.com/rss/search?q=site:babel.kemenag.go.id+{$keywordEncoded}&hl=id&gl=ID&ceid=ID:id",
+
+    // Sumber 3:
+    "https://babel.antaranews.com/rss/terkini.xml?keyword={$keywordEncoded}",
+    // Sumber 4:
+    "https://babel.antaranews.com/rss/top-news.xml?keyword={$keywordEncoded}",
+    // Sumber 5:
+    "https://babel.antaranews.com/rss/photo.xml?keyword={$keywordEncoded}",
+    // Sumber 6:
+    "https://babel.antaranews.com/rss/nasional.xml?keyword={$keywordEncoded}",
+    // Sumber 7:
+    "https://babel.antaranews.com/rss/mancanegara.xml?keyword={$keywordEncoded}",
+    // Sumber 8:
+    "https://babel.antaranews.com/rss/bangka-belitung.xml?keyword={$keywordEncoded}",
+    // Sumber 9:
+    "https://babel.antaranews.com/rss/pangkal-pinang.xml?keyword={$keywordEncoded}",
+    // Sumber 10:
+    "https://babel.antaranews.com/rss/bangka.xml?keyword={$keywordEncoded}",
+    // sumber 11:
+    "https://babel.antaranews.com/rss/bangka-tengah.xml?keyword={$keywordEncoded}",
+    // sumber 12:
+    "https://babel.antaranews.com/rss/bangka-selatan.xml?keyword={$keywordEncoded}",
+    // sumber 13:
+    "https://babel.antaranews.com/rss/bangka-barat.xml?keyword={$keywordEncoded}",
+    // sumber 14:
+    "https://babel.antaranews.com/rss/belitung.xml?keyword={$keywordEncoded}",
+    // sumber 15:
+    "https://babel.antaranews.com/rss/belitung-timur.xml?keyword={$keywordEncoded}",
+    // sumber 16:
+    "https://bangka.tribunnews.com/rss?keyword={$keywordEncoded}",
+
+    "https://babelpos.disway.id/rss/berita-utama?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/daerah?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/pangkalpinang?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/bangka?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/bangka-tengah?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/bangka-barat?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/bangka-barat-daya?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/bangka-selatan?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/belitung?keyword={$keywordEncoded}",
+    "https://babelpos.disway.id/rss/belitung-timur?keyword={$keywordEncoded}",
 ];
 
 $options = array(
