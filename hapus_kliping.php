@@ -4,9 +4,9 @@
 include 'koneksi.php';
 
 // Menangkap ID berita yang ingin dihapus
-$id = $_POST['id'] ?? '';
+$id = (int)($_POST['id'] ?? 0);
 
-if ($id != '') {
+if ($id > 0) {
     // 1. Cari dulu nama gambarnya di database sebelum datanya dihapus
     $query = mysqli_query($koneksi, "SELECT gambar FROM kliping_berita WHERE id = '$id'");
     $row = mysqli_fetch_assoc($query);
@@ -15,7 +15,7 @@ if ($id != '') {
         $nama_gambar = $row['gambar'];
         
         // 2. Jika ada gambarnya, hapus file fisiknya dari folder uploads
-        if ($nama_gambar != "" && file_exists("uploads/" . $nama_gambar)) {
+        if ($nama_gambar != "" && $nama_gambar != "default.png" && file_exists("uploads/" . $nama_gambar)) {
             unlink("uploads/" . $nama_gambar); 
         }
         

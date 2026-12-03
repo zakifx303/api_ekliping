@@ -2,6 +2,7 @@
 // Lokasi: D:\software\laragon\www\api_ekliping\edit_kliping.php
 include 'koneksi.php';
 include 'preprocessing.php'; // Panggil fungsi bersihkanTeks jika ingin membersihkan teks sebelum disimpan
+include 'validasi_gambar.php'; // Panggil fungsi validasi gambar
 
 $id = $_POST['id'] ?? '';
 $judul = $_POST['judul'] ?? '';
@@ -26,18 +27,24 @@ $nama_gambar_lama = $row['gambar'] ?? '';
 $nama_gambar_baru = $nama_gambar_lama; // Secara default, gunakan gambar lama
 
 // 2. Jika user mengunggah gambar baru
-if(isset($_FILES['gambar']) && $_FILES['gambar']['error'] == 0){
-    // Hapus gambar lama dari folder uploads jika ada
-    if ($nama_gambar_lama != '' && file_exists("uploads/" . $nama_gambar_lama)) {
+// 2. Jika user mengunggah gambar baru
+if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] == 0) {
+
+    // Periksa dan simpan gambar baru DULU
+    $hasilGambar = simpanGambarAman($_FILES['gambar']);
+
+    if (!$hasilGambar['ok']) {
+        echo json_encode(["status" => "ditolak", "pesan" => $hasilGambar['pesan']]);
+        exit;
+    }
+
+    // Baru setelah gambar baru aman, hapus gambar lama
+    // (kecuali default.png, karena dipakai bersama oleh banyak berita)
+    if ($nama_gambar_lama != '' && $nama_gambar_lama != 'default.png' && file_exists("uploads/" . $nama_gambar_lama)) {
         unlink("uploads/" . $nama_gambar_lama);
     }
-    
-    $file_tmp = $_FILES['gambar']['tmp_name'];
-    $nama_asli = $_FILES['gambar']['name'];
-    $ext = pathinfo($nama_asli, PATHINFO_EXTENSION);
-    $nama_gambar_baru = time() . "_" . uniqid() . "." . $ext;
-    
-    move_uploaded_file($file_tmp, "uploads/" . $nama_gambar_baru);
+
+    $nama_gambar_baru = $hasilGambar['nama'];
 }
 
 // 3. Update database (menyertakan kolom updated_at)

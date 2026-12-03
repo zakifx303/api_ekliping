@@ -7,6 +7,7 @@ include 'koneksi.php';
 include 'preprocessing.php'; 
 include 'prediksi_bayes.php'; 
 include 'tentukan_kategori.php';
+include 'validasi_gambar.php';
 
 $judul         = $_POST['judul'] ?? '';
 $sumber        = $_POST['sumber'] ?? '';
@@ -23,15 +24,16 @@ if ($kategori === '' || strtolower($kategori) === 'otomatis') {
 $namaFileGambar = 'default.png';
 
 // 2. TANGANI UPLOAD FILE JIKA ADA
+// 2. TANGANI UPLOAD FILE JIKA ADA
 if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === UPLOAD_ERR_OK) {
-    $ekstensi = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
-    $namaFileGambar = time() . '_' . uniqid() . '.' . $ekstensi;
-    
-    // Buat folder uploads jika belum ada
-    if (!is_dir('uploads')) {
-        mkdir('uploads', 0777, true);
+    $hasilGambar = simpanGambarAman($_FILES['gambar']);
+
+    if (!$hasilGambar['ok']) {
+        echo json_encode(['status' => 'ditolak', 'pesan' => $hasilGambar['pesan']]);
+        exit;
     }
-    move_uploaded_file($_FILES['gambar']['tmp_name'], 'uploads/' . $namaFileGambar);
+
+    $namaFileGambar = $hasilGambar['nama'];
 }
 
 // 3. TENTUKAN SENTIMEN (OTOMATIS AI ATAU MANUAL)
@@ -73,8 +75,8 @@ if (mysqli_query($koneksi, $query)) {
     echo json_encode([
         'status' => 'sukses',
         'pesan' => 'Kliping berhasil ditambahkan',
-        'kategori terdeteksi' => $kategori,
-        'sentimen terdeteksi' => $sentimen
+        'kategori_terdeteksi' => $kategori,
+        'sentimen_terdeteksi' => $sentimen
     ]);
 } else {
     echo json_encode([
