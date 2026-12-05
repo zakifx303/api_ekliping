@@ -5,12 +5,19 @@ include 'preprocessing.php'; // Panggil fungsi bersihkanTeks jika ingin membersi
 include 'validasi_gambar.php'; // Panggil fungsi validasi gambar
 
 $id = (int)($_POST['id'] ?? 0);
+$judul = $_POST['judul'] ?? '';
+$sumber = $_POST['sumber'] ?? '';
+$kategori = $_POST['kategori'] ?? '';
+$sentimen = $_POST['sentimen'] ?? '';
+$deskripsi = $_POST['deskripsi'] ?? '';
+
 // Versi aman untuk dimasukkan ke database (karakter berbahaya dinetralkan)
 $judulAman     = mysqli_real_escape_string($koneksi, $judul);
 $sumberAman    = mysqli_real_escape_string($koneksi, $sumber);
 $kategoriAman  = mysqli_real_escape_string($koneksi, $kategori);
 $sentimenAman  = mysqli_real_escape_string($koneksi, $sentimen);
 $deskripsiAman = mysqli_real_escape_string($koneksi, $deskripsi);
+
 // Set zona waktu Jakarta agar penanda "diedit" sesuai waktu lokal
 date_default_timezone_set('Asia/Jakarta');
 $waktu_sekarang = date('Y-m-d H:i:s');
@@ -98,7 +105,7 @@ if ($eksekusi_update = mysqli_query($koneksi, $sql)) {
     $sql_terbaru = "SELECT kliping_berita.*, users.nama_lengkap 
                     FROM kliping_berita 
                     LEFT JOIN users ON kliping_berita.username_pengunggah = users.username 
-                    WHERE id = '$id'";
+                    WHERE kliping_berita.id = '$id'";
     $q_terbaru = mysqli_query($koneksi, $sql_terbaru);
     $data_terbaru = mysqli_fetch_assoc($q_terbaru);
     
