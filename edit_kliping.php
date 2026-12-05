@@ -4,17 +4,18 @@ include 'koneksi.php';
 include 'preprocessing.php'; // Panggil fungsi bersihkanTeks jika ingin membersihkan teks sebelum disimpan
 include 'validasi_gambar.php'; // Panggil fungsi validasi gambar
 
-$id = $_POST['id'] ?? '';
-$judul = $_POST['judul'] ?? '';
-$sumber = $_POST['sumber'] ?? '';
-$kategori = $_POST['kategori'] ?? '';
-$sentimen = $_POST['sentimen'] ?? '';
-$deskripsi = $_POST['deskripsi'] ?? '';
+$id = (int)($_POST['id'] ?? 0);
+// Versi aman untuk dimasukkan ke database (karakter berbahaya dinetralkan)
+$judulAman     = mysqli_real_escape_string($koneksi, $judul);
+$sumberAman    = mysqli_real_escape_string($koneksi, $sumber);
+$kategoriAman  = mysqli_real_escape_string($koneksi, $kategori);
+$sentimenAman  = mysqli_real_escape_string($koneksi, $sentimen);
+$deskripsiAman = mysqli_real_escape_string($koneksi, $deskripsi);
 // Set zona waktu Jakarta agar penanda "diedit" sesuai waktu lokal
 date_default_timezone_set('Asia/Jakarta');
 $waktu_sekarang = date('Y-m-d H:i:s');
 
-if ($id == '') {
+if ($id <= 0) {
     echo json_encode(["status" => "gagal", "pesan" => "ID Kliping tidak ditemukan."]);
     exit;
 }
@@ -49,11 +50,11 @@ if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] == 0) {
 
 // 3. Update database (menyertakan kolom updated_at)
 $sql = "UPDATE kliping_berita SET 
-        judul = '$judul', 
-        deskripsi = '$deskripsi', 
-        kategori = '$kategori', 
-        sumber = '$sumber', 
-        sentimen = '$sentimen', 
+        judul = '$judulAman', 
+        deskripsi = '$deskripsiAman', 
+        kategori = '$kategoriAman', 
+        sumber = '$sumberAman', 
+        sentimen = '$sentimenAman', 
         gambar = '$nama_gambar_baru',
         updated_at = '$waktu_sekarang' 
         WHERE id = '$id'";

@@ -16,8 +16,14 @@ if (!$data || !isset($data['id']) || !isset($data['sentimen'])) {
     exit;
 }
 
-$id_berita = mysqli_real_escape_string($koneksi, $data['id']);
-$sentimen_baru = mysqli_real_escape_string($koneksi, $data['sentimen']); // Isinya harus: Positif, Negatif, atau Netral
+$id_berita = (int)$data['id'];
+$sentimen_baru = ucfirst(strtolower(trim($data['sentimen'])));
+
+// Hanya terima 3 nilai sentimen yang sah, dan id harus angka positif
+if ($id_berita <= 0 || !in_array($sentimen_baru, ['Positif', 'Negatif', 'Netral'], true)) {
+    echo json_encode(['status' => 'error', 'pesan' => 'Data tidak valid']);
+    exit;
+} // Isinya harus: Positif, Negatif, atau Netral
 
 // 3. Ambil teks asli dari database sebelum dilatih
 $query_berita = mysqli_query($koneksi, "SELECT judul, deskripsi FROM kliping_berita WHERE id = '$id_berita'");
