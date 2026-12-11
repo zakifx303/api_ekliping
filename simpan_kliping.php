@@ -1,7 +1,6 @@
 <?php
 
 header('Content-Type: application/json');
-header("Access-Control-Allow-Origin: *");
 
 include 'koneksi.php';
 include 'preprocessing.php'; 

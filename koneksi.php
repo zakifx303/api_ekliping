@@ -1,6 +1,8 @@
 <?php
 // Lokasi file: C:\laragon\www\api_ekliping\koneksi.php
 
+require_once __DIR__ . '/security_headers.php';
+
 $host = "localhost";
 $user = "root";       // Username bawaan Laragon/XAMPP
 $pass = "";           // Password bawaan kosong

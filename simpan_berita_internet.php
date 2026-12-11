@@ -1,7 +1,6 @@
 <?php
 // Lokasi: D:\software\laragon\www\api_ekliping\simpan_berita_internet.php
 header('Content-Type: application/json');
-header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: POST");
 
 // 1. Panggil koneksi database dan mesin preprocessing/prediksi
