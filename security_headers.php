@@ -1,18 +1,12 @@
 <?php
 
-header("Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
-header("X-Content-Type-Options: nosniff");
-header("X-Frame-Options: DENY");
-header("Referrer-Policy: no-referrer");
-header("Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()");
-header("Cache-Control: no-store, no-cache, must-revalidate, private");
-header("Pragma: no-cache");
-header("Expires: 0");
+// Security response headers are set centrally in .htaccess for Apache deployments.
+// This file is kept for CORS/OPTIONS handling so the policies are not sent twice.
 
 $allowedOrigins = [
     'http://localhost',
     'http://localhost:8080',
-    'https://keeps-put-pipeline-compact.trycloudflare.com',
+    'https://coding-matt-webcast-unfortunately.trycloudflare.com',
 ];
 
 $configuredOrigins = getenv('APP_ALLOWED_ORIGINS');
