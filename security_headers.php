@@ -7,6 +7,7 @@ $allowedOrigins = [
     'http://localhost',
     'http://localhost:8080',
     'https://coding-matt-webcast-unfortunately.trycloudflare.com',
+    'https://sipinjam.sedulang.web.id',
 ];
 
 $configuredOrigins = getenv('APP_ALLOWED_ORIGINS');

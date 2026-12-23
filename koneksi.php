@@ -1,17 +1,21 @@
 <?php
-// Lokasi file: C:\laragon\www\api_ekliping\koneksi.php
+// Lokasi file: koneksi.php
 
 require_once __DIR__ . '/security_headers.php';
 
-$host = "localhost";
-$user = "root";       // Username bawaan Laragon/XAMPP
-$pass = "";           // Password bawaan kosong
-$db   = "db_ekliping"; // Nama database yang baru Anda buat
+// Agar perintah database yang gagal tidak membuat program berhenti mendadak
+// (penting di PHP 8.1 ke atas, yang biasanya dipakai hosting)
+mysqli_report(MYSQLI_REPORT_OFF);
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
+// Data rahasia dibaca dari konfigurasi.php (tidak ikut ke GitHub)
+$konfig = require __DIR__ . '/konfigurasi.php';
+
+$koneksi = mysqli_connect($konfig['host'], $konfig['user'], $konfig['pass'], $konfig['db']);
 
 if (!$koneksi) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+    error_log("Koneksi database gagal: " . mysqli_connect_error());
+    http_response_code(500);
+    echo json_encode(['status' => 'error', 'pesan' => 'Server sedang bermasalah. Coba lagi nanti.']);
+    exit;
 }
-// Jika berhasil, layar akan putih kosong (ini normal, agar tidak mengganggu data yang dikirim)
 ?>
